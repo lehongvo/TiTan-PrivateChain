@@ -1,0 +1,93 @@
+[package]
+name = "titan-node"
+version = "0.1.0"
+edition = "2021"
+authors = ["TiTan Team"]
+description = "TiTan Private Blockchain Node"
+
+[dependencies]
+codec = { package = "parity-scale-codec", version = "3.6.4", default-features = false, features = ["derive"] }
+scale-info = { version = "2.8.0", default-features = false, features = ["derive"] }
+
+# Substrate dependencies
+substrate-frame-runtime-support = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+substrate-frame-runtime-system = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+substrate-frame-support = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+substrate-primitives = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+
+# Consensus
+substrate-consensus-aura = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+substrate-consensus-grandpa = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+
+# Pallets
+pallet-balances = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+pallet-session = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+pallet-staking = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+pallet-timestamp = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+pallet-transaction-payment = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+pallet-sudo = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+
+# Runtime
+sp-core = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+sp-io = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+sp-runtime = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+sp-std = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+
+# Node
+sc-client = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+sc-consensus = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+sc-network = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+sc-rpc = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+sc-service = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+sc-telemetry = { git = "https://github.com/paritytech/substrate.git", branch = "polkadot-v0.9.42" }
+
+# Utilities
+log = "0.4"
+env_logger = "0.10"
+hex = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+tokio = { version = "1.0", features = ["full"] }
+
+[features]
+default = ["std"]
+std = [
+    "codec/std",
+    "scale-info/std",
+    "substrate-frame-runtime-support/std",
+    "substrate-frame-runtime-system/std",
+    "substrate-frame-support/std",
+    "substrate-primitives/std",
+    "substrate-consensus-aura/std",
+    "substrate-consensus-grandpa/std",
+    "pallet-balances/std",
+    "pallet-session/std",
+    "pallet-staking/std",
+    "pallet-timestamp/std",
+    "pallet-transaction-payment/std",
+    "pallet-sudo/std",
+    "sp-core/std",
+    "sp-io/std",
+    "sp-runtime/std",
+    "sp-std/std",
+    "sc-client/std",
+    "sc-consensus/std",
+    "sc-network/std",
+    "sc-rpc/std",
+    "sc-service/std",
+    "sc-telemetry/std",
+]
+
+runtime-benchmarks = [
+    "substrate-frame-benchmarking/runtime-benchmarks",
+    "pallet-balances/runtime-benchmarks",
+    "pallet-staking/runtime-benchmarks",
+]
+
+try-runtime = [
+    "substrate-frame-support/try-runtime",
+    "substrate-frame-runtime-support/try-runtime",
+]
+
+[[bin]]
+name = "titan-node"
+path = "src/main.rs"
